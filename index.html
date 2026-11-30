@@ -264,6 +264,7 @@ var CONFIG = {
   pictures: [
     "start.jpg",
     "ultra.jpg",
+    "preg.jpg",
     "born.jpg",
     "one.jpg",
     "two.jpg",
@@ -434,15 +435,21 @@ function stopSpeech() {
 
   /* Voice message and Happy Birthday music box (melody only, no lyrics) */
   var voice = new Audio(C.voiceSrc || ""), voiceOn = false, rafId = 0, t0 = 0;
+  voice.playbackRate = C.voiceSpeed || 0.8; // 1.0 = normal, 0.85 = slower, 1.15 = faster
   if (C.voiceSrc) voice.preload = "auto";
   voice.addEventListener("playing", function () { voiceOn = true; });
-  voice.addEventListener("ended", function () { cancelAnimationFrame(rafId); finishVideo(); });
+  voice.addEventListener("ended", function () { voiceOn = false; });
   function unlockVoice() {
     if (!C.voiceSrc) return;
     try {
       voice.muted = true;
       var p = voice.play();
-      if (p && p.then) p.then(function () { voice.pause(); voice.currentTime = 0; voice.muted = false; }, function () { voice.muted = false; });
+      if (p && p.then) p.then(function () {
+        voice.pause();
+        voice.currentTime = 0;
+        voice.playbackRate = C.voiceSpeed || 0.8;
+        voice.muted = false;
+      }, function () { voice.muted = false; });
     } catch (e) { voice.muted = false; }
   }
 
@@ -479,7 +486,7 @@ function stopSpeech() {
       master = actx.createGain();
       master.gain.value = 0.16;
       master.connect(actx.destination);
-      var beat = 0.62, loop = 24 * beat;
+      var beat = 0.5, loop = 24 * beat;
       (function schedule(at) {
         var tt = at;
         MELODY.forEach(function (n) { note(n[0], tt, n[1] * beat * 0.95); tt += n[1] * beat; });
@@ -510,8 +517,8 @@ function stopSpeech() {
  /* The voice or timer drives captions, pictures, and the progress bar */
   function runReel() {
     var cues = C.cues || [0, 4, 8, 12];
-    var total = (C.voiceLength || 32) * 1000;
-    var msPerPic = 800; // Change to 2000 (2s) or 3000 (3s) to adjust image pop-up speed
+    var total = (C.voiceLength || 24) * 1000;
+    var msPerPic = 2100; // Change to 2000 (2s) or 3000 (3s) to adjust image pop-up speed
     var fill = $("#barFill"), shown = -1;
     t0 = performance.now(); voiceOn = false;
     if (C.voiceSrc) {
