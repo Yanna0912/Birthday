@@ -262,6 +262,9 @@ var CONFIG = {
   voiceSrc: "_Hi everyone My firs.m4a",             /* Optional audio file URL/path */
   inviteSrc: "invitation.jpg",            /* Optional poster image URL/path */
   pictures: [
+    "start.jpg",
+    "ultra.jpg",
+    "born.jpg",
     "one.jpg",
     "two.jpg",
     "three.jpg",
@@ -270,7 +273,10 @@ var CONFIG = {
     "six.jpg",
     "seven.jpg",
     "eight.jpg",
-    "nine.jpg"
+    "nine.jpg",
+    "ten.jpg",
+    "eleven.jpg",
+    "fam.jpg"
 
 
   ],
@@ -504,8 +510,8 @@ function stopSpeech() {
  /* The voice or timer drives captions, pictures, and the progress bar */
   function runReel() {
     var cues = C.cues || [0, 4, 8, 12];
-    var total = (C.voiceLength || 24) * 1000;
-    var msPerPic = 1100; // Change to 2000 (2s) or 3000 (3s) to adjust image pop-up speed
+    var total = (C.voiceLength || 32) * 1000;
+    var msPerPic = 800; // Change to 2000 (2s) or 3000 (3s) to adjust image pop-up speed
     var fill = $("#barFill"), shown = -1;
     t0 = performance.now(); voiceOn = false;
     if (C.voiceSrc) {
