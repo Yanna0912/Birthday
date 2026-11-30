@@ -1,0 +1,565 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ethan's First Birthday</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;800&display=swap">
+<style>
+/* Layout: three full-screen stages (envelope, talking-photo video, poster invitation) over a night-city backdrop with webs in the top corners. */
+:root {
+  --ink: #0a1230;
+  --sky: #060b22;
+  --blue: #1b3fa0;
+  --blue-lit: #2c5ad8;
+  --red: #e0262f;
+  --red-deep: #a9121b;
+  --paper: #fff7e8;
+  --gold: #ffd23f;
+  --font-display: "Bangers", Impact, "Arial Black", sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--ink);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(44, 90, 216, 0.28) 1.2px, transparent 1.6px),
+    radial-gradient(ellipse at 50% 0%, #17348a 0%, transparent 60%);
+  background-size: 14px 14px, 100% 100%;
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px;
+  overflow-x: hidden;
+}
+.webs, .skyline { position: fixed; pointer-events: none; z-index: 0; }
+.webs { top: 0; width: min(46vw, 300px); height: auto; opacity: 0.55; }
+.webs.l { left: 0; }
+.webs.r { right: 0; transform: scaleX(-1); }
+.skyline { left: 0; right: 0; bottom: 0; width: 100%; height: 150px; }
+.danglers { position: fixed; top: 0; left: 0; right: 0; height: 0; z-index: 0; pointer-events: none; }
+.dangler { position: absolute; top: 0; overflow: visible; transform-origin: 50% 0; animation: swing 4s ease-in-out infinite alternate; }
+@keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.stage {
+  position: relative; z-index: 1;
+  min-height: calc(100svh - 48px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 22px; text-align: center;
+  max-width: 560px; margin: 0 auto;
+}
+.stage.in { animation: rise 0.6s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+h1, h2, .display { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.04em; margin: 0; text-wrap: balance; }
+.eyebrow { font-family: var(--font-display); letter-spacing: 0.14em; font-size: 1.05rem; color: var(--gold); text-transform: uppercase; }
+.hint { margin: 0; font-size: 0.95rem; opacity: 0.85; }
+
+/* Buttons */
+.btn {
+  font-family: var(--font-display); letter-spacing: 0.08em; font-size: 1.35rem;
+  background: var(--red); color: var(--gold);
+  border: 3px solid var(--ink); border-radius: 6px;
+  padding: 10px 26px; cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink), 0 0 0 3px var(--paper);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink), 0 0 0 3px var(--paper); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink), 0 0 0 3px var(--paper); }
+.btn.ghost { background: transparent; color: var(--paper); font-size: 1.05rem; box-shadow: none; border-color: rgba(255, 247, 232, 0.5); padding: 6px 18px; }
+.btn.ghost:hover { border-color: var(--gold); color: var(--gold); box-shadow: none; transform: none; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Envelope */
+.env-wrap { padding-top: 70px; }
+.env {
+  position: relative; width: min(84vw, 340px); aspect-ratio: 3 / 2;
+  perspective: 900px; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.5));
+  animation: bob 3.2s ease-in-out infinite;
+}
+.env.open { animation: none; cursor: default; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+.env > * { position: absolute; }
+.env-back { inset: 0; background: var(--blue); border-radius: 6px; border: 3px solid var(--ink); }
+.env-card {
+  left: 7%; right: 7%; top: 9%; bottom: 7%; z-index: 2;
+  background: var(--paper); color: var(--ink); border: 3px solid var(--ink);
+  display: grid; place-items: center; align-content: center; gap: 2px;
+  transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.env-card .display { font-size: 1.5rem; color: var(--red); line-height: 1.1; }
+.env-card small { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.env.rise .env-card { transform: translateY(-58%); }
+.env-card > * { opacity: 0; transition: opacity 0.3s 0.5s; }
+.env.rise .env-card > * { opacity: 1; }
+.env-front {
+  inset: 0; z-index: 3; background: var(--blue-lit); border-radius: 0 0 6px 6px;
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+.env-flap {
+  left: 0; right: 0; top: 0; height: 56%; z-index: 4; background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 0.8s ease;
+}
+.env.open .env-flap { transform: rotateX(180deg); z-index: 1; transition: transform 0.8s ease, z-index 0s 0.4s; }
+.env-seal {
+  left: 50%; top: 56%; width: 58px; height: 58px; margin: -29px 0 0 -29px; z-index: 5;
+  border-radius: 50%; background: var(--gold); border: 3px solid var(--ink);
+  display: grid; place-items: center; font-family: var(--font-display); font-size: 2rem; color: var(--red-deep);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.env.open .env-seal { opacity: 0; transform: scale(0.4); }
+
+/* Video stage: the baby's photo with the message shown as captions */
+.tv {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 3 / 4;
+  max-height: calc(100svh - 170px);
+  background: var(--ink);
+  border: 5px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 8px 8px 0 var(--red), 0 0 0 3px var(--paper);
+}
+.tv video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: var(--ink);
+}
+.reel {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+}
+.photo-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--img) center / contain no-repeat;
+  opacity: 0;
+  transition: opacity 0.45s;
+  transform: none !important;
+  animation: none !important;
+}
+.photo-bg.on {
+  opacity: 1;
+}
+.cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  padding: 24px 16px 14px;
+  background: linear-gradient(to top, rgba(6, 11, 34, 0.92) 55%, transparent);
+  font-weight: 800;
+  font-size: clamp(0.95rem, 4vw, 1.15rem);
+  line-height: 1.3;
+  text-wrap: balance;
+  min-height: 84px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.cap.on { opacity: 1; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(0, 0, 0, 0.5); }
+.bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+.playbtn {
+  position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 10px;
+  background: rgba(10, 18, 48, 0.5); border: 0; color: var(--paper); cursor: pointer; font: inherit; z-index: 3;
+}
+.playbtn .tri {
+  width: 78px; height: 78px; border-radius: 50%; background: var(--red); border: 4px solid var(--paper);
+  display: grid; place-items: center; box-shadow: 4px 4px 0 var(--ink);
+}
+.playbtn .tri::after { content: ""; border-left: 24px solid var(--gold); border-top: 15px solid transparent; border-bottom: 15px solid transparent; margin-left: 7px; }
+.playbtn span.lbl { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 0.1em; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+/* Final invitation */
+.poster {
+  display: block; width: min(100%, 340px); height: auto;
+  border: 5px solid var(--ink); border-radius: 10px;
+  box-shadow: 8px 8px 0 var(--red), 0 0 0 3px var(--paper);
+}
+.stage.in .poster { animation: pop 0.8s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+@keyframes pop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+#s3 { position: fixed; inset: 0; z-index: 20; max-width: none; margin: 0; padding: 0; gap: 0; min-height: 0; display: block; background: var(--ink); }
+#s3 .poster { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; object-fit: contain; }
+#s3 #replay { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); left: auto; bottom: auto; transform: none; padding: 3px 10px; font-size: 0.8rem; background: rgba(10, 18, 48, 0.72); }
+
+@media (prefers-reduced-motion: reduce) {
+  .env { animation: none; }
+  .stage.in { animation: none; }
+  .stage.in .poster { animation: none; }
+  .photo-bg.on { animation: none; }
+  .dangler { animation: none; }
+  .env-card, .env-flap, .btn { transition-duration: 0.01s; }
+}
+</style>
+
+<svg class="webs l" id="webL" viewBox="0 0 300 300" aria-hidden="true"></svg>
+<svg class="webs r" id="webR" viewBox="0 0 300 300" aria-hidden="true"></svg>
+<svg class="skyline" id="sky" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<div class="danglers" id="danglers" aria-hidden="true"></div>
+
+<main>
+  <!-- Stage 1: envelope -->
+  <section class="stage env-wrap" id="s1">
+    <div class="eyebrow">Special delivery</div>
+    <button class="env" id="env" aria-label="Open the invitation">
+      <span class="env-back"></span>
+      <span class="env-card"><span class="display">You're invited!</span><small id="cardName">for a little hero</small></span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal">1</span>
+    </button>
+    <p class="hint">Tap the envelope to open it</p>
+  </section>
+
+  <!-- Stage 2: message video -->
+  <section class="stage" id="s2" hidden>
+    <div class="eyebrow" id="vidLabel">A message from the birthday hero</div>
+    <div class="tv" id="tv">
+      <div class="reel" id="reel">
+        <div id="reelPics"></div>
+        <div class="cap" id="cap" aria-live="polite"></div>
+        <div class="bar"><i id="barFill"></i></div>
+      </div>
+      <button class="playbtn" id="play" aria-label="Play the video"><span class="tri"></span><span class="lbl">PLAY</span></button>
+    </div>
+    <button class="btn ghost" id="skip">Skip</button>
+  </section>
+
+  <!-- Stage 3: the finished invitation -->
+  <section class="stage" id="s3" hidden>
+    <img class="poster" id="invite" src="YOU ARE INVITED! (1).PNG" alt="Invitation. Spider Mar. Join us as we celebrate King Mar's 1st Birthday. Wednesday 12 | 02 | 2026. Brgy. Sisigon, Matnog, Sorsogon.">
+    <button class="btn ghost" id="replay" aria-label="Replay from the envelope">&#8635; Replay</button>
+  </section>
+</main>
+
+<script>
+/* Edit these details; everything on the page reads from here. */
+var CONFIG = {
+  name: "King Mar",
+  script: [
+    "Hi everyone!",
+    "My first birthday is coming up soon, and I\u2019d be so happy if you could come celebrate with me! \uD83C\uDF88\uD83C\uDF82",
+    "Your presence is the best gift.",
+    "Let\u2019s have a wonderful time together \u2014 hope to see you there! \uD83D\uDC96"
+  ],
+  cues: [0, 2, 6.5, 9],       /* Start time in seconds for each line in script */
+  voiceLength: 32,          /* Total duration of the reel in seconds */
+  voiceSrc: "_Hi everyone My firs.m4a",             /* Optional audio file URL/path */
+  inviteSrc: "YOU ARE INVITED! (1).PNG",            /* Optional poster image URL/path */
+  pictures: [
+    "one.jpg",
+    "two.jpg",
+    "three.jpg",
+    "four.jpg",
+    "five.jpg",
+    "six.jpg",
+    "seven.jpg",
+    "eight.jpg",
+    "nine.jpg"
+
+
+  ],
+  videoSrc: ""              /* Leave empty to play the photo reel; set a video path to use <video> instead */
+};
+
+
+function stopSpeech() {
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  /* Web motif: rays from the top-left corner joined by sagging arcs */
+  function makeWeb(svg, stroke, width) {
+    var rays = 7, rings = [40, 80, 125, 175, 230, 290];
+    for (var i = 0; i < rays; i++) {
+      var a = (i / (rays - 1)) * Math.PI / 2;
+      el("line", { x1: 0, y1: 0, x2: 300 * Math.cos(a), y2: 300 * Math.sin(a), stroke: stroke, "stroke-width": width, "stroke-linecap": "round" }, svg);
+    }
+    rings.forEach(function (r) {
+      for (var j = 0; j < rays - 1; j++) {
+        var a1 = (j / (rays - 1)) * Math.PI / 2, a2 = ((j + 1) / (rays - 1)) * Math.PI / 2, am = (a1 + a2) / 2;
+        var d = "M" + r * Math.cos(a1) + " " + r * Math.sin(a1) + " Q" + (r * 0.84 * Math.cos(am)) + " " + (r * 0.84 * Math.sin(am)) + " " + r * Math.cos(a2) + " " + r * Math.sin(a2);
+        el("path", { d: d, fill: "none", stroke: stroke, "stroke-width": width, "stroke-linecap": "round" }, svg);
+      }
+    });
+  }
+  makeWeb($("#webL"), "#dfe8ff", 1.6);
+  makeWeb($("#webR"), "#dfe8ff", 1.6);
+
+  /* Little spiders swinging on silk threads */
+  (function () {
+    var box = $("#danglers");
+    [
+      { x: "7%", len: 110, s: 1, hat: false, dur: 4.2, delay: 0 },
+      { x: "84%", len: 60, s: 0.9, hat: true, dur: 3.6, delay: -1.2 },
+      { x: "26%", len: 34, s: 0.7, hat: false, dur: 3.2, delay: -2 }
+    ].forEach(function (o) {
+      var cy = o.len + 24, h = o.len + 46;
+      var svg = el("svg", { "class": "dangler", viewBox: "0 0 60 " + h, width: 60 * o.s, height: h * o.s }, box);
+      svg.style.left = o.x;
+      svg.style.animationDuration = o.dur + "s";
+      svg.style.animationDelay = o.delay + "s";
+      el("line", { x1: 30, y1: 0, x2: 30, y2: cy - 12, stroke: "#dfe8ff", "stroke-width": 1.5, opacity: 0.85 }, svg);
+      [-1, 1].forEach(function (sg) {
+        for (var k = 0; k < 4; k++) {
+          var y = cy + (k - 1.5) * 6;
+          el("path", { d: "M" + (30 + sg * 10) + " " + y + " Q" + (30 + sg * 24) + " " + (y - 12) + " " + (30 + sg * 28) + " " + (y + (k - 1.5) * 9 + 6), fill: "none", stroke: "#2c5ad8", "stroke-width": 3, "stroke-linecap": "round" }, svg);
+        }
+      });
+      el("circle", { cx: 30, cy: cy, r: 14, fill: "#e0262f", stroke: "#0a1230", "stroke-width": 2.5 }, svg);
+      el("circle", { cx: 25, cy: cy - 3, r: 4.6, fill: "#fff" }, svg);
+      el("circle", { cx: 35, cy: cy - 3, r: 4.6, fill: "#fff" }, svg);
+      el("circle", { cx: 26, cy: cy - 2.5, r: 2.1, fill: "#0a1230" }, svg);
+      el("circle", { cx: 36, cy: cy - 2.5, r: 2.1, fill: "#0a1230" }, svg);
+      el("path", { d: "M25 " + (cy + 6) + " Q30 " + (cy + 10) + " 35 " + (cy + 6), fill: "none", stroke: "#0a1230", "stroke-width": 2, "stroke-linecap": "round" }, svg);
+      if (o.hat) {
+        el("polygon", { points: "22," + (cy - 11) + " 30," + (cy - 32) + " 38," + (cy - 11), fill: "#ffd23f", stroke: "#0a1230", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+        el("circle", { cx: 30, cy: cy - 33, r: 3.2, fill: "#e0262f", stroke: "#0a1230", "stroke-width": 1.5 }, svg);
+      }
+    });
+  })();
+
+  /* Night skyline */
+  (function () {
+    var svg = $("#sky"), x = -6, seed = 7;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    while (x < 410) {
+      var w = 16 + rnd() * 22, h = 35 + rnd() * 85;
+      el("rect", { x: x, y: 150 - h, width: w, height: h, fill: "#060b22" }, svg);
+      for (var wy = 150 - h + 8; wy < 142; wy += 11) {
+        for (var wx = x + 4; wx < x + w - 5; wx += 8) {
+          if (rnd() > 0.82) el("rect", { x: wx, y: wy, width: 3, height: 4, fill: "#ffd23f", opacity: 0.55 }, svg);
+        }
+      }
+      x += w + 1 + rnd() * 3;
+    }
+  })();
+
+  /* Fill details */
+  var C = CONFIG;
+  document.title = C.name + "'s First Birthday";
+  $("#cardName").textContent = "for " + C.name;
+  $("#vidLabel").textContent = "A message from " + C.name;
+  if (C.inviteSrc) $("#invite").src = C.inviteSrc;
+
+  var picEls = [];
+  (C.pictures || []).filter(Boolean).forEach(function (src) {
+    var d = document.createElement("div");
+    d.className = "photo-bg";
+    d.style.setProperty("--img", 'url("' + src + '")');
+    $("#reelPics").appendChild(d);
+    picEls.push(d);
+  });
+  if (picEls[0]) picEls[0].classList.add("on");
+
+  /* Stage control */
+  var stages = ["s1", "s2", "s3"];
+  function show(id) {
+    stages.forEach(function (s) {
+      var n = $("#" + s);
+      n.hidden = s !== id;
+      n.classList.remove("in");
+    });
+    var t = $("#" + id);
+    void t.offsetWidth;
+    t.classList.add("in");
+    window.scrollTo(0, 0);
+  }
+
+  /* Envelope */
+  var env = $("#env"), opened = false, timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  env.addEventListener("click", function () {
+    if (opened) return;
+    opened = true;
+    startMusic();
+    unlockVoice();
+    env.classList.add("open");
+    later(function () { env.classList.add("rise"); }, 700);
+    later(function () { show("s2"); later(function () { if (!started) play.click(); }, 500); }, 2100);
+  });
+
+  /* Message video: real video if provided, otherwise the photo with the message as captions */
+  var tv = $("#tv"), play = $("#play"), reel = $("#reel"), cap = $("#cap"), video = null, reelTimers = [], started = false;
+  function finishVideo() { $("#skip").hidden = true; reelTimers.push(setTimeout(toInvite, 700)); }
+
+  function useVideo(src) {
+    if (video) video.remove();
+    video = document.createElement("video");
+    video.src = src;
+    video.setAttribute("playsinline", "");
+    video.controls = true;
+    video.preload = "metadata";
+    video.addEventListener("ended", finishVideo);
+    tv.insertBefore(video, play);
+    reel.hidden = true;
+    play.hidden = false;
+    started = false;
+    $("#skip").hidden = false;
+  }
+  if (C.videoSrc) useVideo(C.videoSrc);
+
+  /* Voice message and Happy Birthday music box (melody only, no lyrics) */
+  var voice = new Audio(C.voiceSrc || ""), voiceOn = false, rafId = 0, t0 = 0;
+  if (C.voiceSrc) voice.preload = "auto";
+  voice.addEventListener("playing", function () { voiceOn = true; });
+  voice.addEventListener("ended", function () { cancelAnimationFrame(rafId); finishVideo(); });
+  function unlockVoice() {
+    if (!C.voiceSrc) return;
+    try {
+      voice.muted = true;
+      var p = voice.play();
+      if (p && p.then) p.then(function () { voice.pause(); voice.currentTime = 0; voice.muted = false; }, function () { voice.muted = false; });
+    } catch (e) { voice.muted = false; }
+  }
+
+  var actx = null, master = null, musicTimer = 0;
+  var MELODY = [
+    [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [349.23, 1], [329.63, 2],
+    [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [392.0, 1], [349.23, 2],
+    [261.63, 0.75], [261.63, 0.25], [523.25, 1], [440.0, 1], [349.23, 1], [329.63, 1], [293.66, 1],
+    [466.16, 0.75], [466.16, 0.25], [440.0, 1], [349.23, 1], [392.0, 1], [349.23, 2]
+  ];
+  function note(f, t, d) {
+    [[f, "triangle", 1], [f * 2, "sine", 0.35]].forEach(function (p) {
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = p[1]; o.frequency.value = p[0];
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(p[2], t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.25);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + d + 0.3);
+    });
+  }
+  function stopMusic() {
+    clearTimeout(musicTimer);
+    if (actx) { try { actx.close(); } catch (e) {} }
+    actx = null; master = null;
+  }
+  function startMusic() {
+    stopMusic();
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      actx = new AC();
+      if (actx.state === "suspended") actx.resume();
+      master = actx.createGain();
+      master.gain.value = 0.16;
+      master.connect(actx.destination);
+      var beat = 0.62, loop = 24 * beat;
+      (function schedule(at) {
+        var tt = at;
+        MELODY.forEach(function (n) { note(n[0], tt, n[1] * beat * 0.95); tt += n[1] * beat; });
+        musicTimer = setTimeout(function () { schedule(at + loop); }, (loop - 1) * 1000);
+      })(actx.currentTime + 0.1);
+    } catch (e) { actx = null; master = null; }
+  }
+  function fadeMusic(sec) {
+    if (!actx || !master) return;
+    var m = master, c = actx;
+    m.gain.cancelScheduledValues(c.currentTime);
+    m.gain.setValueAtTime(m.gain.value, c.currentTime);
+    m.gain.linearRampToValueAtTime(0, c.currentTime + sec);
+    musicTimer = setTimeout(stopMusic, sec * 1000 + 300);
+  }
+
+  function showCaption(txt) {
+  if (!txt) {
+    cap.classList.remove("on");
+    cap.textContent = "";
+    return;
+  }
+  cap.textContent = txt;
+  cap.classList.add("on");
+}
+
+  /* The voice or timer drives captions, pictures, and the progress bar */
+ /* The voice or timer drives captions, pictures, and the progress bar */
+  function runReel() {
+    var cues = C.cues || [0, 4, 8, 12];
+    var total = (C.voiceLength || 24) * 1000;
+    var msPerPic = 1100; // Change to 2000 (2s) or 3000 (3s) to adjust image pop-up speed
+    var fill = $("#barFill"), shown = -1;
+    t0 = performance.now(); voiceOn = false;
+    if (C.voiceSrc) {
+      voice.currentTime = 0;
+      var p = voice.play(); if (p && p.catch) p.catch(function () {});
+    }
+    fill.style.transition = "none";
+    function tick() {
+      var ms = voiceOn ? voice.currentTime * 1000 : performance.now() - t0, idx = -1, i;
+      for (i = 0; i < cues.length; i++) if (ms >= cues[i] * 1000) idx = i;
+      if (idx !== shown) { shown = idx; showCaption(idx >= 0 ? C.script[idx] : ""); }
+      if (picEls.length > 0) {
+        var pi = Math.min(picEls.length - 1, Math.floor(ms / msPerPic));
+        picEls.forEach(function (q, k) { q.classList.toggle("on", k === pi); });
+      }
+      fill.style.width = Math.min(100, ms / total * 100) + "%";
+      if (ms >= total + 600) { finishVideo(); return; }
+      rafId = requestAnimationFrame(tick);
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  play.addEventListener("click", function () {
+    play.hidden = true;
+    started = true;
+    if (video) { var p = video.play(); if (p && p.catch) p.catch(function () { play.hidden = false; }); }
+    else runReel();
+  });
+  function toInvite() {
+    reelTimers.forEach(clearTimeout);
+    if (video) video.pause();
+    voice.pause();
+    cancelAnimationFrame(rafId);
+    fadeMusic(6);
+    show("s3");
+  }
+  $("#skip").addEventListener("click", toInvite);
+
+  /* Replay */
+  $("#replay").addEventListener("click", function () {
+    timers.forEach(clearTimeout); reelTimers.forEach(clearTimeout);
+    env.classList.remove("open", "rise"); opened = false;
+    voice.pause(); voice.currentTime = 0; cancelAnimationFrame(rafId); stopMusic();
+    cap.classList.remove("on"); cap.textContent = "";
+    picEls.forEach(function (q, i) { q.classList.toggle("on", i === 0); });
+    var fill = $("#barFill"); fill.style.transition = "none"; fill.style.width = "0";
+    $("#skip").hidden = false;
+    if (video) { video.pause(); video.currentTime = 0; }
+    play.hidden = false; started = false;
+    show("s1");
+  });
+
+  $("#s1").classList.add("in");
+})();
+</script>
+
+</body></html>
